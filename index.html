@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lời Mời Sum Họp — Kỷ Niệm Quân Sự</title>
+<meta name="description" content="Lời mời sum họp sau kỳ quân sự: gặp gỡ, ăn uống, chia sẻ và lưu giữ những kỷ niệm thân thương."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;1,500&family=Oswald:wght@600;700&family=Caveat:wght@500;600&display=swap">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{
+  --bg0:#171915; --bg1:#20241C;
+  --kraft:#C8B898; --kraft-edge:#9D8B68;
+  --paper:#E8DFCA; --olive:#434D38; --olive-d:#2E3626;
+  --ink:#1C1B18; --red:#8E2219; --brass:#B8964C;
+  --f-title:'Oswald','Arial Narrow',Impact,sans-serif;
+  --f-body:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+  --f-serif:'Noto Serif','Times New Roman',serif;
+  --f-hand:'Caveat','Segoe Print',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg0);color:var(--ink);
+  font-family:var(--f-body);font-size:15px;line-height:1.5;
+  overflow-x:hidden;overflow-y:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,var(--bg1) 0%,var(--bg0) 72%);
+}
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.05;background-image:var(--grain)}
+.dust{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.dust i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:rgba(232,223,202,.5);animation:drift linear infinite;will-change:transform,opacity;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:.7}
+  85%{opacity:.5}
+  100%{transform:translate3d(18px,-70px,0);opacity:0}
+}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:30;pointer-events:none;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 6px;
+}
+.tb-label{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,223,202,.7);text-shadow:0 1px 2px #000;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snd{
+  pointer-events:auto;font-family:var(--f-body);font-size:14px;letter-spacing:1px;
+  background:rgba(23,25,21,.72);color:var(--paper);border:1px solid rgba(232,223,202,.4);
+  padding:6px 10px;cursor:pointer;touch-action:manipulation;user-select:none;
+}
+
+#app{
+  position:relative;z-index:2;height:100dvh;width:100%;overflow:hidden;
+  padding:58px 12px calc(14px + env(safe-area-inset-bottom));
+}
+.screen{position:absolute;inset:12px;display:none;align-items:center;justify-content:center}
+.screen.is-on{display:flex}
+.screen.enter{animation:screenIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.shake{animation:shake .18s linear}
+@keyframes shake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-3px,2px)}
+  50%{transform:translate(3px,-2px)}
+  75%{transform:translate(-2px,-1px)}
+  100%{transform:translate(0,0)}
+}
+
+/* ---------- HỒI 1: PHONG BÌ ---------- */
+.desk{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.desk::before{
+  content:"";position:absolute;width:150%;height:150%;left:-25%;top:-25%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,190,110,.09),transparent 60%);
+}
+.hint{
+  font-size:14px;letter-spacing:2px;color:rgba(232,223,202,.78);text-align:center;
+  animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s ease;
+}
+.hint.gone{opacity:0;animation:none}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+
+.envelope{
+  position:relative;width:min(88vw,380px);aspect-ratio:1.5/1;
+  perspective:1200px;transform:rotate(-1.5deg);
+  background:
+    linear-gradient(to top right,transparent 49.6%,rgba(90,70,40,.35) 50%,transparent 50.4%),
+    linear-gradient(to top left,transparent 49.6%,rgba(90,70,40,.35) 50%,transparent 50.4%),
+    linear-gradient(180deg,#CDBE9D,#C2B18D);
+  box-shadow:0 26px 50px rgba(0,0,0,.6),0 0 0 1px rgba(90,70,40,.35);
+  border-radius:3px;
+  transition:transform .9s ease,opacity .8s ease;
+}
+.envelope.leave{
+  opacity:0;
+  transform:translateY(115vh) rotate(-1.5deg) scale(.92);
+  transition:transform 1.1s cubic-bezier(.55,.05,.55,.95),opacity .7s ease;
+}
+
+.env-letter{
+  position:absolute;left:7%;right:7%;top:14%;bottom:8%;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(28,27,24,.12);
+  background:
+    linear-gradient(180deg,rgba(67,77,56,.05),transparent 30%),
+    repeating-linear-gradient(0deg,transparent 0 17px,rgba(28,27,24,.07) 17px 18px),
+    var(--paper);
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+  opacity:0;transform:translateY(22%);
+  transition:transform 1s cubic-bezier(.22,.75,.18,1),opacity .45s ease;
+}
+.envelope.open .env-letter{
+  z-index:6;opacity:1;transform:translateY(-44%) scale(1);
+}
+.env-letter::before{
+  content:"THƯ MỜI";font-family:var(--f-title);font-size:18px;font-weight:700;
+  letter-spacing:3px;color:var(--olive-d);
+  border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+  padding:6px 10px;background:rgba(232,223,202,.94);
+}
+.env-letter::after{
+  content:"TRUNG ĐỘI 7  •  26.12.2026";
+  font-family:var(--f-body);font-size:9px;font-weight:600;
+  letter-spacing:.8px;color:var(--olive-d);
+}
+
+.flap{
+  position:absolute;left:0;top:0;width:100%;height:58%;z-index:3;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(180deg,#B9A781,#C8B898);
+  transform-origin:50% 0;
+  backface-visibility:hidden;
+  transition:transform .9s cubic-bezier(.45,.05,.25,1),filter .35s ease;
+}
+.envelope.open .flap{transform:rotateX(180deg);filter:brightness(.78)}
+
+.env-string{
+  position:absolute;left:-3%;right:-3%;top:58%;height:2px;margin-top:-1px;z-index:4;
+  background:#4a3b28;transform:rotate(-2deg);box-shadow:0 1px 0 rgba(0,0,0,.25);
+}
+
+.seal{
+  position:absolute;left:50%;top:58%;width:78px;height:78px;z-index:5;
+  transform:translate(-50%,-50%) rotate(-4deg);
+  background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;
+}
+.seal .face{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#a8352a 0%,var(--red) 52%,#5a130d 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 3px 4px rgba(255,190,170,.18);
+  transition:opacity .05s;
+}
+.seal .face::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(216,196,143,.45)}
+.seal .face::after{
+  content:"";position:absolute;inset:18px;opacity:.6;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon fill='%23D8C48F' points='50,8 61,38 93,38 67,57 77,89 50,70 23,89 33,57 7,38 39,38'/></svg>") center/contain no-repeat;
+}
+.seal:active .face{filter:brightness(.9)}
+.seal .half{
+  position:absolute;top:0;width:50%;height:100%;opacity:0;
+  background:radial-gradient(circle at 35% 28%,#a8352a 0%,var(--red) 52%,#5a130d 100%);
+}
+.seal .half.l{left:0;border-radius:50% 0 0 50%}
+.seal .half.r{right:0;border-radius:0 50% 50% 0}
+.seal.split .face{opacity:0}
+.seal.split .half.l{animation:splitL .9s ease-in forwards}
+.seal.split .half.r{animation:splitR .9s ease-in forwards}
+@keyframes splitL{0%{transform:none;opacity:1}100%{transform:translate(-22px,34px) rotate(-30deg);opacity:0}}
+@keyframes splitR{0%{transform:none;opacity:1}100%{transform:translate(22px,34px) rotate(30deg);opacity:0}}
+
+.env-stamp{
+  position:absolute;left:14px;bottom:22px;z-index:2;transform:rotate(-7deg);
+  font-family:var(--f-title);font-weight:700;font-size:14px;letter-spacing:2px;color:var(--red);
+  border:2.5px double var(--red);padding:3px 8px;opacity:.9;filter:url(#ink);
+}
+.env-code{position:absolute;left:14px;bottom:56px;z-index:2;font-size:14px;color:var(--ink);opacity:.85}
+.postage{
+  position:absolute;right:16px;bottom:22px;z-index:2;width:50px;height:58px;transform:rotate(4deg);
+  background:#D6C9A6;outline:2px dotted rgba(142,34,25,.55);outline-offset:-6px;
+  font-size:10px;line-height:1.2;text-align:center;padding-top:14px;color:var(--red);
+  font-family:var(--f-title);letter-spacing:1px;
+}
+.env-stripe{
+  position:absolute;left:0;right:0;bottom:0;height:8px;z-index:2;opacity:.85;
+  background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,var(--brass) 8px 16px);
+}
+
+/* ---------- HỒI 3–4: PHONG BÌ MỞ / TỜ LỆNH ---------- */
+.paper-wrap{position:relative;width:min(92vw,440px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+.paper{
+  position:relative;overflow-y:auto;overflow-x:hidden;max-height:calc(100dvh - 80px);
+  padding:26px 22px 30px;color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg,rgba(60,70,50,.07) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(60,70,50,.05) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#EAE2CE,#E2D6BC);
+  clip-path:polygon(0 1%,3% 0,16% .8%,38% 0,62% .6%,85% 0,100% .9%,99.3% 18%,100% 40%,99.5% 66%,100% 89%,98.9% 100%,78% 99.3%,52% 100%,30% 99.4%,9% 100%,0 99.2%,.7% 74%,0 52%,.5% 28%);
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.paper::-webkit-scrollbar{display:none}
+.coffee{
+  position:absolute;right:-12px;top:150px;width:112px;height:112px;border-radius:50%;pointer-events:none;
+  border:5px solid rgba(110,70,30,.16);box-shadow:inset 0 0 0 2px rgba(110,70,30,.08);
+  background:radial-gradient(circle,rgba(120,70,30,.05) 60%,transparent 70%);
+}
+.clip{position:absolute;left:-4px;top:-10px;width:30px;height:80px;pointer-events:none;transform:rotate(-6deg);z-index:3}
+
+.stamp{
+  position:absolute;right:14px;top:12px;z-index:2;pointer-events:none;
+  max-width:118px;
+  font-family:var(--f-title);font-weight:700;font-size:14px;letter-spacing:2px;line-height:1.1;
+  color:var(--red);text-align:center;
+  border:2.5px double var(--red);padding:5px 7px;opacity:0;
+  transform:rotate(-8deg);
+  box-shadow:0 1px 0 rgba(142,34,25,.12);
+}
+.stamp.on{opacity:.9;transform:rotate(-8deg)}
+.stamp.on.slam{animation:slam .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slam{
+  0%{opacity:0;transform:rotate(-8deg) scale(1.8)}
+  60%{opacity:1;transform:rotate(-8deg) scale(.96)}
+  80%{transform:rotate(-8deg) scale(1.02)}
+  100%{opacity:.9;transform:rotate(-8deg) scale(1)}
+}
+
+header{padding:8px 132px 0 0}
+.mono{font-family:var(--f-body)}
+.small{font-size:14px}
+.title{
+  font-family:var(--f-title);font-weight:700;font-size:28px;line-height:1.08;letter-spacing:.5px;
+  text-transform:uppercase;margin:10px 0 10px;
+}
+.unit{
+  display:inline-block;font-size:14px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--olive-d);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 0;min-height:30px;
+}
+.body{font-family:var(--f-serif);font-size:15px;line-height:1.75;margin-top:14px}
+.caret::after{
+  content:"";display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-.15em;
+  background:var(--ink);animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.ops{margin-top:16px;border-top:1.5px solid var(--ink)}
+.row{
+  padding:11px 0;border-bottom:1px dashed rgba(28,27,24,.35);
+  opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .5s ease;
+}
+.row.show{opacity:1;transform:none}
+.k{font-family:var(--f-title);font-size:14px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--olive-d)}
+.v{font-size:16px;line-height:1.5;margin-top:3px;font-weight:500}
+.cd{display:block;margin-top:4px;color:var(--red);font-weight:500;font-size:15px}
+.map-btn{
+  display:inline-block;margin-top:8px;font-family:var(--f-title);font-size:14px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;text-decoration:none;
+  background:rgba(255,255,255,.14);
+}
+
+.polas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+.pol{
+  --r:-3deg;position:relative;background:#F4EFE3;padding:6px 6px 14px;
+  box-shadow:0 6px 12px rgba(0,0,0,.28);
+  transform:translateY(12px) rotate(var(--r));opacity:0;
+  transition:opacity .6s ease,transform .6s ease;
+}
+.pol:nth-child(2){--r:2.5deg}
+.pol:nth-child(3){--r:-1.5deg}
+.pol.show{opacity:1;transform:rotate(var(--r))}
+.pol::before{
+  content:"";position:absolute;top:-9px;left:50%;width:46px;height:15px;
+  transform:translateX(-50%) rotate(-4deg);background:rgba(220,206,160,.6);
+}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.95) contrast(1.03)}
+.pol figcaption{font-family:var(--f-body);font-size:12px;font-weight:500;line-height:1.3;margin-top:6px;text-align:center;color:var(--ink)}
+
+.recap{
+  margin:22px 0 10px;padding:16px 16px 14px;
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:rgba(67,77,56,.055);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.recap.show{opacity:1;transform:none}
+.recap-head{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-title);font-size:16px;font-weight:700;
+  letter-spacing:1.4px;text-transform:uppercase;color:var(--olive-d);
+}
+.recap-head::after{content:"";flex:1;height:1px;background:rgba(28,27,24,.45)}
+.recap-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin:14px 0 12px;
+}
+.recap-stat{
+  min-width:0;text-align:center;padding:8px 4px;
+  border-right:1px dashed rgba(28,27,24,.28);
+}
+.recap-stat:last-child{border-right:0}
+.recap-stat strong{
+  display:block;font-family:var(--f-title);font-size:26px;line-height:1;
+  color:var(--red);letter-spacing:.5px;
+}
+.recap-stat span{
+  display:block;margin-top:5px;font-size:10px;line-height:1.35;
+  letter-spacing:.6px;text-transform:uppercase;color:var(--olive-d);
+}
+.recap-copy{font-family:var(--f-serif);font-size:14px;line-height:1.75;text-align:justify}
+
+.closing{margin:8px 0 12px;font-size:15px}
+.sign{margin-top:8px;text-align:right}
+.sig{font-family:var(--f-hand);font-size:34px;line-height:1.1;color:#2B2A33;opacity:0}
+.sig.on{opacity:1}
+.sig.on.wipe{animation:wipe 1.4s ease-out both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.signer{
+  display:inline-block;margin-top:2px;padding-top:4px;border-top:1px solid rgba(28,27,24,.35);
+  font-size:14px;letter-spacing:.5px;text-transform:uppercase;font-weight:500;
+}
+
+.actions{
+  position:relative;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink);
+  opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;
+}
+.actions.show{opacity:1;transform:none}
+.btn{
+  font-family:var(--f-title);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;
+  padding:12px 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);
+  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+.btn.primary{width:100%;background:var(--olive);color:var(--paper);border-color:var(--olive-d)}
+.btn:disabled{opacity:.7;cursor:default}
+.hoan-msg{
+  min-height:26px;margin:10px 0 2px;text-align:center;
+  font-family:var(--f-body);font-size:15px;font-weight:600;line-height:1.35;color:var(--red);
+}
+.hoan-zone{position:relative;height:64px;margin-top:4px;overflow:hidden}
+#btnNo{position:absolute;left:0;top:0;touch-action:none;transition:left .12s ease-out,top .12s ease-out}
+
+.accepted{
+  position:absolute;right:2px;top:-22px;z-index:4;pointer-events:none;white-space:nowrap;
+  font-family:var(--f-title);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--red);
+  border:5px double var(--red);padding:5px 12px;transform:rotate(-12deg);opacity:0;filter:url(#ink);
+}
+.accepted.on{opacity:.92}
+.accepted.on.slam{animation:slamC .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slamC{
+  0%{opacity:0;transform:rotate(-12deg) scale(2.4)}
+  60%{opacity:1;transform:rotate(-12deg) scale(.92)}
+  100%{opacity:.92;transform:rotate(-12deg) scale(1)}
+}
+#sparks{position:absolute;right:70px;top:-6px;width:0;height:0;z-index:5;pointer-events:none}
+.spark{
+  position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;
+  animation:burst 1s ease-out forwards;
+}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+.bao{margin-top:14px;display:grid;gap:8px}
+.bao[hidden]{display:none}
+.bao label{font-size:14px;font-weight:500}
+.bao input{
+  font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:0;outline:none;
+  background:#F6F1E4;color:var(--ink);border:1.5px solid var(--ink);
+}
+.bao input:focus{box-shadow:0 0 0 3px rgba(67,77,56,.35)}
+.err{color:var(--red);font-size:14px;min-height:18px}
+.bao .btn{width:100%}
+.out{margin-top:14px;display:grid;gap:8px}
+.out[hidden]{display:none}
+.out textarea{
+  font:inherit;font-size:15px;line-height:1.5;width:100%;height:92px;resize:none;padding:10px;
+  background:#F6F1E4;color:var(--ink);border:1.5px dashed var(--ink);
+}
+.copy-msg{font-size:14px;min-height:18px}
+
+.messenger-join{
+  margin-top:16px;padding:14px 12px;text-align:center;
+  border:1.5px dashed var(--olive-d);background:rgba(67,77,56,.06);
+}
+.messenger-join[hidden]{display:none}
+.messenger-join img{
+  display:block;width:min(220px,72vw);margin:8px auto 12px;
+  border:7px solid #fff;box-shadow:0 8px 18px rgba(28,27,24,.18);
+  background:#fff;
+}
+.messenger-join p{font-size:14px;line-height:1.5;margin-bottom:10px}
+.messenger-join a{
+  display:block;width:100%;padding:11px 12px;
+  background:#087BEF;color:#fff;text-decoration:none;
+  font-family:var(--f-title);font-size:14px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;border:1.5px solid #087BEF;
+}
+
+.replay-row{text-align:center;margin-top:18px}
+.replay{
+  background:none;border:0;font:inherit;font-size:14px;letter-spacing:1px;color:var(--olive-d);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px;touch-action:manipulation;
+}
+
+.recap-stage{
+  position:fixed;inset:0;z-index:35;display:none;overflow:hidden;
+  background:#171915;
+}
+.recap-stage.is-on{display:block}
+.recap-stage img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  opacity:0;transform:scale(1);
+  will-change:transform,opacity;
+}
+.recap-stage img.is-visible{opacity:1}
+.recap-stage.cut{animation:cutIn .18s ease-out both}
+.recap-stage.fade{animation:fadeIn .55s ease both}
+.recap-stage.slide{animation:slideIn .62s ease both}
+.recap-stage.zoom{animation:zoomIn 1.2s ease-out both}
+@keyframes cutIn{from{opacity:1}to{opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:.2;transform:translateX(11%)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:.5;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.recap-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.12) 58%,rgba(0,0,0,.72))}
+.recap-copy{
+  position:absolute;left:7%;right:7%;bottom:calc(30px + env(safe-area-inset-bottom));
+  z-index:2;color:#f3eddf;text-align:center;
+  font-family:var(--f-serif);font-size:clamp(19px,5vw,34px);line-height:1.35;
+  text-shadow:0 2px 10px rgba(0,0,0,.75);
+  opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;
+}
+.recap-copy.show{opacity:1;transform:none}
+.recap-progress{position:absolute;left:7%;right:7%;bottom:calc(13px + env(safe-area-inset-bottom));height:2px;z-index:3;background:rgba(255,255,255,.22)}
+.recap-progress i{display:block;width:0;height:100%;background:#d4c8aa}
+.recap-title{
+  position:absolute;left:7%;right:7%;top:calc(24px + env(safe-area-inset-top));z-index:2;
+  color:#f3eddf;text-align:center;font-family:var(--f-title);font-size:clamp(18px,4.6vw,30px);
+  letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.8);
+  opacity:0;transform:translateY(-8px);transition:opacity .4s ease,transform .4s ease;
+}
+.recap-title.show{opacity:1;transform:none}
+
+.letter-intro{
+  position:fixed;inset:0;z-index:34;display:none;overflow:hidden;
+  background:#171915;opacity:0;transition:opacity .65s ease;
+}
+.letter-intro.is-on{display:block;opacity:1}
+.letter-intro video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;filter:blur(.4px);opacity:.58;
+  transform:scale(1.02);will-change:transform,opacity;
+}
+.letter-intro-fallback{position:absolute;inset:0;overflow:hidden}
+.letter-intro-fallback img{
+  position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;
+  opacity:0;transform:scale(1.04);
+  transition:opacity .8s ease,transform 5s ease;
+  filter:blur(.3px);
+}
+.letter-intro-fallback img.is-on{opacity:.42;transform:scale(1)}
+.letter-intro::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,25,21,.46),rgba(23,25,21,.18) 55%,rgba(23,25,21,.72));
+  pointer-events:none;
+}
+.letter-intro-label{
+  position:absolute;left:7%;right:7%;bottom:calc(32px + env(safe-area-inset-bottom));
+  z-index:2;text-align:center;color:#f3eddf;
+  font-family:var(--f-title);font-size:clamp(16px,4vw,26px);
+  letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.skip-intro{
+  position:absolute;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:5;
+  border:1px solid rgba(255,255,255,.58);background:rgba(23,25,21,.62);
+  color:#fff;font-family:var(--f-body);font-size:12px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;padding:8px 10px;
+  cursor:pointer;touch-action:manipulation;
+}
+
+.ctl{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:30;display:none;gap:8px;
+}
+.ctl.show{display:flex}
+.mini{
+  font-family:var(--f-body);font-size:14px;letter-spacing:1px;padding:8px 12px;cursor:pointer;
+  background:rgba(23,25,21,.85);color:var(--paper);border:1px solid rgba(232,223,202,.45);touch-action:manipulation;
+}
+
+.modal{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(10,11,9,.78);
+}
+.modal[hidden]{display:none}
+.bb{
+  width:min(90vw,340px);padding:22px 20px 20px;color:var(--ink);
+  background:linear-gradient(180deg,#EAE2CE,#E2D6BC);border:3px double var(--red);
+  box-shadow:0 20px 40px rgba(0,0,0,.5);animation:screenIn .4s both;
+}
+.bb-head{font-family:var(--f-title);font-size:26px;font-weight:700;color:var(--red);letter-spacing:1px;text-align:center;margin-bottom:12px}
+.bb p{font-size:15px;line-height:1.6;margin-bottom:16px}
+.bb .btn{width:100%}
+
+/* ---------- Responsive ---------- */
+@media (min-width:720px){
+  #app{padding-top:72px}
+  .envelope{width:min(440px,40vw)}
+  .paper-wrap{width:min(560px,62vw)}
+  .paper{max-height:calc(100dvh - 110px)}
+  .title{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dust{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="dust" id="dust" aria-hidden="true"></div>
+
+<div class="topbar">
+  <span class="tb-label" id="tbLabel"></span>
+  <button class="snd" id="snd" type="button">ÂM: BẬT</button>
+</div>
+
+<main id="app">
+
+  <!-- HỒI 1 — Phong bì niêm phong -->
+  <section class="screen is-on" id="s-seal" aria-label="Phong bì niêm phong">
+    <div class="desk">
+      <div class="envelope" id="envelope">
+        <div class="env-letter" aria-hidden="true"></div>
+        <div class="flap" id="flap"></div>
+        <div class="env-string" aria-hidden="true"></div>
+        <button class="seal" id="seal" type="button" aria-label="Phá dấu sáp để nhận lệnh">
+          <span class="face"></span><span class="half l"></span><span class="half r"></span>
+        </button>
+        <div class="env-code" id="envCode"></div>
+        <div class="env-stamp" id="envStamp">HỎA TỐC — MẬT</div>
+        <div class="postage" aria-hidden="true">QUÂN<br>BƯU</div>
+        <div class="env-stripe" aria-hidden="true"></div>
+      </div>
+      <p class="hint" id="hint">CHẠM VÀO DẤU SÁP ĐỂ NHẬN LỆNH</p>
+    </div>
+  </section>
+
+  <!-- HỒI 3–4 — Tờ lệnh -->
+  <section class="screen" id="s-letter" aria-label="Nội dung lệnh">
+    <div class="paper-wrap">
+      <article class="paper" id="paper">
+        <svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M8 6v60a7 7 0 0 0 14 0V14a4 4 0 0 0-8 0v48" fill="none" stroke="#6B5A44" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="coffee" aria-hidden="true"></div>
+        <div class="stamp" id="stampTM">TUYỆT MẬT</div>
+
+        <header>
+          <div class="mono small">Mã hồ sơ: <b id="maHS"></b></div>
+          <h1 class="title" id="title"></h1>
+          <div class="unit mono" id="unit"></div>
+        </header>
+
+        <p class="body mono" id="intro"></p>
+
+        <div class="ops">
+          <div class="row" id="rTime">
+            <div class="k">Giờ G</div>
+            <div class="v"><span id="gioTxt"></span><span class="cd" id="cd"></span></div>
+          </div>
+          <div class="row" id="rPlace">
+            <div class="k">Tọa độ / Địa điểm</div>
+            <div class="v"><span id="diaDiem"></span><br><a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener">Mở Google Maps</a></div>
+          </div>
+          <div class="row" id="rDress">
+            <div class="k">Trang phục / Mật khẩu vào bàn</div>
+            <div class="v" id="dress"></div>
+          </div>
+        </div>
+
+        <div class="polas" id="polas"></div>
+
+        <section class="recap" id="recap" aria-label="Tóm tắt hành trình">
+          <div class="recap-head" id="recapTitle">Hồi ký hành trình</div>
+          <div class="recap-stats" id="recapStats"></div>
+          <p class="recap-copy" id="recapCopy"></p>
+        </section>
+
+        <p class="closing body mono" id="closing"></p>
+
+        <div class="sign" hidden>
+          <div class="sig" id="sig"></div>
+          <div class="signer" id="signer"></div>
+        </div>
+
+        <!-- HỒI 4 — Chốt lệnh -->
+        <div class="actions" id="actions">
+          <button class="btn primary" id="btnYes" type="button">[ CÓ MẶT NHẬN LỆNH ]</button>
+          <div class="hoan-msg" id="hoanMsg" aria-live="polite"></div>
+          <div class="hoan-zone" id="zone">
+            <button class="btn" id="btnNo" type="button">[ XIN HOÃN PHÉP ]</button>
+          </div>
+
+          <div class="accepted" id="accepted">ĐÃ NHẬN LỆNH</div>
+          <div id="sparks" aria-hidden="true"></div>
+
+          <div class="out" id="outBox" hidden>
+            <textarea id="msgOut" readonly aria-label="Tin nhắn báo danh"></textarea>
+            <button class="btn" id="btnCopy" type="button">[ SAO CHÉP ]</button>
+            <div class="copy-msg" id="copyMsg" aria-live="polite"></div>
+          </div>
+
+          <div class="messenger-join" id="messengerJoin" hidden>
+            <p>Quét mã hoặc bấm nút để vào nhóm Messenger cùng cả nhà.</p>
+            <img src="messenger-group-qr.jpg" alt="Mã QR vào nhóm Messenger">
+            <a href="https://m.me/j/FRmOwtAGXevtpzoq/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener">Vào nhóm Messenger</a>
+          </div>
+
+          <div class="replay-row">
+            <button class="replay" id="btnReplay" type="button">XEM LẠI TỪ ĐẦU</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- Điều khiển khi phim đang chạy -->
+<div class="ctl" id="ctl">
+  <button class="mini" id="btnPause" type="button">TẠM DỪNG</button>
+  <button class="mini" id="btnSkip" type="button">BỎ QUA</button>
+</div>
+
+<section class="recap-stage" id="recapStage" aria-label="Video recap">
+  <img id="recapImage" alt="" decoding="async">
+  <div class="recap-shade" aria-hidden="true"></div>
+  <div class="recap-title" id="recapTitleFrame">MỘT CHUYẾN TẬP KẾT</div>
+  <div class="recap-copy" id="recapCaption"></div>
+  <div class="recap-progress" aria-hidden="true"><i id="recapProgress"></i></div>
+</section>
+
+<section class="letter-intro" id="letterIntro" aria-label="Video hồi ký khi mở thư">
+  <div class="letter-intro-fallback" id="letterIntroFallback" aria-hidden="true">
+    <img src="ky-niem-1.jpg" alt="">
+    <img src="ky-niem-2.jpg" alt="">
+    <img src="ky-niem-3.jpg" alt="">
+  </div>
+  <video id="letterIntroVideo" preload="auto" playsinline>
+    <source src="recap-video.mp4" type="video/mp4">
+    <source src="recap-video-vp8.webm" type="video/webm">
+  </video>
+  <div class="letter-intro-label">Hồi ký Trung đội 7</div>
+  <button class="skip-intro" id="skipIntro" type="button">Bỏ qua intro</button>
+</section>
+
+<!-- Biên bản trốn kèo -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bbHead" hidden>
+  <div class="bb">
+    <div class="bb-head" id="bbHead">BIÊN BẢN GHI NHẬN</div>
+    <p class="mono">Biên bản ghi nhận trốn kèo — Phạt sung quỹ 1 két.</p>
+    <button class="btn primary" id="btnBack" type="button">[ QUAY XE ĐI LUÔN ]</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CẤU HÌNH — chỉ sửa trong khối này, không cần đụng giao diện
+   ========================================================= */
+const CONFIG = {
+  // Tên chiến dịch / tiêu đề chính
+  tieuDeChienDich: "MỘT CHUYẾN TẬP KẾT CỦA TRUNG ĐỘI 7",
+
+  // Tên nhóm / Đại đội / Khóa
+  tenNhom: "TRUNG ĐỘI 7 — KHÓA QUÂN SỰ 2026",
+
+  // Mã hồ sơ
+  maHoSo: "TD7-QS-2026",
+
+  // Thời gian Giờ G
+  gioG: {
+    hienThi: "18:00 | Thứ Bảy, ngày 26/12/2026", // chuỗi hiển thị trên thư
+    gio: "18:00",                                  // giờ dùng trong tin báo danh
+    iso: "2026-12-26T18:00:00+07:00"               // ISO có múi giờ, dùng để đếm ngược thật
+  },
+
+  // Tọa độ / Địa điểm
+  diaDiem: "Cậu Cả - 38 Nguyễn Văn Thoại",
+
+  // Link Google Maps chỉ đường (thay bằng link thật của quán)
+  linkBanDo: "https://www.google.com/maps/place/C%E1%BA%ACU+C%E1%BA%A2+-+38+Nguy%E1%BB%85n+V%C4%83n+Tho%E1%BA%A1i/@16.0539396,108.2389476,687m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3142170058162b83:0xc087697a7b17b699!8m2!3d16.0539396!4d108.2389476!16s%2Fg%2F11x98656tw",
+
+  // Trang phục / Mật khẩu vào bàn
+  trangPhucVaMatKhau: "Ai mang đồ đẹp nhất thì trả tiền — mọi người cân nhắc trang phục!",
+
+  // Người ký lệnh
+  nguoiKy: "",
+
+  // Câu mở đầu (được gõ từng chữ)
+  cauMoDau: "Gửi cả nhà thân thương, mình xin mời tất cả mọi người cùng ngồi lại, ăn uống và ôn lại những kỷ niệm vừa cùng nhau đi qua.",
+
+  // Lời nhắn chốt (đoạn hoài niệm)
+  loiNhanChot: "Mới rời khỏi doanh trại chưa lâu, bộ quân phục vừa kịp cất đi mà chúng ta đã bắt đầu nhớ nhau. Nhớ tiếng cười rộn ràng, những tối ngồi kể đủ chuyện trên trời dưới đất, và cả cảm giác vừa quen mặt, quen tính nhau đã phải quay lại nhịp sống thường ngày.\n\nTrước khi dư âm ấy kịp nguội đi, mình rủ cả nhà ngồi lại với nhau một bữa — không tiếng còi báo thức, không điểm danh hay gấp chăn, chỉ có đồ ăn ngon, vài ly nâng lên và đủ mặt tất cả mọi người.\n\nHy vọng cả nhà sẽ sắp xếp để đến đầy đủ nhé. Đừng để kỳ quân sự vừa khép lại mà chúng ta đã vội xa nhau. Hẹn gặp lại cả nhà!",
+
+  // Đoạn recap ngắn có thể thay đổi sau khi nhận đủ ảnh và nhạc
+  recap: {
+    thoiLuongGiay: 30,
+    batDauGiay: 80,
+    nhac: "recap.mp3",
+    bpm: 84,
+    diemCatDau: [0, 3, 6, 10, 14, 18, 22, 26, 28.5],
+    tieuDe: "HỒI KÝ HÀNH TRÌNH",
+    noiDung: "Một kỳ quân sự đã trôi qua, nhưng tiếng cười, câu chuyện và tình nghĩa chúng ta cùng vun đắp vẫn còn nguyên. Hẹn gặp nhau để ghép lại những khoảnh khắc đẹp nhất, và bắt đầu những chương mới cùng nhau.",
+    thongKe: [
+      { giaTri: "1", nhan: "chiến dịch" },
+      { giaTri: "4", nhan: "năm gắn bó" },
+      { giaTri: "∞", nhan: "kỷ niệm" }
+    ],
+    anh: [
+      { file: "ky-niem-1.jpg", chuThich: "Kỷ niệm cùng nhau" },
+      { file: "ky-niem-2.jpg", chuThich: "Khoảnh khắc Trung đội" },
+      { file: "ky-niem-3.jpg", chuThich: "Ngày cuối đời lính" }
+    ]
+  },
+
+  // Link file nhạc nền .mp3 — để "" nếu chưa có (sẽ dùng âm thanh tổng hợp)
+  nhacNen: "nen.mp3",
+
+  // 3 ảnh kỷ niệm — để url "" sẽ dùng ảnh minh họa vẽ sẵn
+  anhKyNiem: [
+    {
+      url: "drive-download-20261224T114248Z-1-001/1797677604630_2577944710499387001_2577944710499387001_8a391736a1976fd287f630b963042597.jpg",
+      chuThich: "Kỷ niệm cùng nhau"
+    },
+    {
+      url: "drive-download-20261224T114248Z-1-001/1797666020557_6656544553533153247_6656544553533153247_465bfc9eb1b0511bd6bc652d796ec90a.jpg",
+      chuThich: "Khoảnh khắc Trung đội"
+    },
+    {
+      url: "drive-download-20261224T114248Z-1-001/1797666020523_6656544553533153247_6656544553533153247_721b08c987cac65df4545427f575c0f4.jpg",
+      chuThich: "Ngày cuối đời lính"
+    }
+  ]
+};
+
+/* =========================================================
+   MÃ CHẠY
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const G = (id) => document.getElementById(id);
+  const RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pad = (n) => String(n).padStart(2, "0");
+  const LINES = ["Hủy phép bị từ chối!", "Trung đội trưởng đang dòm đó", "Ốm cũng phải bò tới bàn"];
+
+  // Trạng thái
+  let RUN = 0;            // mã phiên — tăng mỗi lần reset để huỷ mọi nhịp cũ
+  let paused = false;
+  let skipNow = RM;
+  let opened = false;
+  let dodges = 0;
+  let cdId = null;
+  let soundOn = true;
+  let bgm = null;
+  let recapAudio = null;
+  let recapRaf = null;
+  let recapActive = false;
+  let recapIndex = -1;
+  let introRaf = null;
+  let introFallbackTimer = null;
+  let introAudio = null;
+  let AC = null;
+  const timers = new Set();
+
+  /* ---------- Hẹn giờ có quản lý ---------- */
+  function later(fn, ms) {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+    timers.add(id);
+    return id;
+  }
+  function clearAll() {
+    timers.forEach((id) => clearTimeout(id));
+    timers.clear();
+    if (cdId) { clearInterval(cdId); cdId = null; }
+  }
+
+  // Chờ ms (tính theo thời gian không tạm dừng). Trả false nếu phiên đã bị huỷ.
+  function wait(ms, tok) {
+    return new Promise((resolve) => {
+      let acc = 0;
+      let last = performance.now();
+      const tick = () => {
+        if (tok !== RUN) return resolve(false);
+        const now = performance.now();
+        const dt = now - last;
+        last = now;
+        if (skipNow || RM) return resolve(true);
+        if (!paused) acc += dt;
+        if (acc >= ms) return resolve(true);
+        later(tick, 30);
+      };
+      later(tick, 30);
+    });
+  }
+
+  // Gõ chữ từng ký tự
+  async function typeInto(el, text, tok, cps) {
+    el.textContent = "";
+    el.classList.add("caret");
+    const chars = Array.from(text);
+    const step = 1000 / (cps || 32);
+    for (let i = 0; i < chars.length; i++) {
+      if (tok !== RUN) return false;
+      if (skipNow) break;
+      el.textContent += chars[i];
+      if (i % 4 === 0 && /\S/.test(chars[i])) sfx.type();
+      if (i % 6 === 0) {
+        const paper = G("paper");
+        const rect = el.getBoundingClientRect();
+        const paperRect = paper.getBoundingClientRect();
+        if (rect.bottom > paperRect.bottom - 70 || rect.top < paperRect.top + 40) {
+          paper.scrollTo({
+            top: paper.scrollTop + rect.bottom - paperRect.bottom + 90,
+            behavior: RM ? "auto" : "smooth"
+          });
+        }
+      }
+      if (!(await wait(step, tok))) return false;
+    }
+    el.textContent = text;
+    el.classList.remove("caret");
+    return tok === RUN;
+  }
+
+  function shake(el) {
+    el.classList.remove("shake");
+    void el.offsetWidth;
+    el.classList.add("shake");
+    later(() => el.classList.remove("shake"), 320);
+  }
+
+  /* ---------- Âm thanh tổng hợp (Web Audio, không cần file) ---------- */
+  function audioCtx() {
+    if (!soundOn) return null;
+    try {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === "suspended") AC.resume();
+      return AC;
+    } catch (e) { return null; }
+  }
+  function burst(dur, freq, gain, type) {
+    const ctx = audioCtx();
+    if (!ctx) return;
+    try {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const f = ctx.createBiquadFilter();
+      f.type = type; f.frequency.value = freq; f.Q.value = 1.1;
+      const g = ctx.createGain();
+      g.gain.value = gain;
+      src.connect(f); f.connect(g); g.connect(ctx.destination);
+      src.start();
+    } catch (e) { /* bỏ qua nếu trình duyệt không hỗ trợ */ }
+  }
+  const sfx = {
+    rip: () => burst(0.32, 1900, 0.5, "bandpass"),
+    rustle: () => burst(0.9, 1100, 0.32, "lowpass"),
+    clack: () => burst(0.025, 1100, 0.08, "lowpass"),
+    type: () => burst(0.055, 620, 0.42, "bandpass"),
+    stamp: () => burst(0.12, 90, 0.22, "lowpass"),
+    thud: () => burst(0.28, 150, 0.9, "lowpass")
+  };
+
+  function startBgm() {
+    if (!CONFIG.nhacNen || !soundOn) return;
+    try {
+      if (!bgm) {
+        bgm = new Audio(CONFIG.nhacNen);
+        bgm.loop = true;
+        bgm.volume = 0.35;
+        bgm.addEventListener("error", () => { bgm = null; });
+      }
+      const p = bgm.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  G("snd").addEventListener("click", () => {
+    soundOn = !soundOn;
+    G("snd").textContent = soundOn ? "ÂM: BẬT" : "ÂM: TẮT";
+    if (!soundOn) {
+      if (recapAudio) recapAudio.pause();
+      if (introAudio) introAudio.pause();
+      if (bgm) bgm.pause();
+      return;
+    }
+    if (G("letterIntro").classList.contains("is-on") && introAudio) {
+      introAudio.play().catch(() => {});
+      return;
+    }
+    if (introAudio && !introAudio.paused) {
+      introAudio.play().catch(() => {});
+      return;
+    }
+    if (recapActive && recapAudio) {
+      recapAudio.play().catch(() => {});
+      return;
+    }
+    if (bgm) {
+      if (soundOn) { const p = bgm.play(); if (p && p.catch) p.catch(() => {}); }
+      else bgm.pause();
+    }
+  });
+
+  /* ---------- Điền dữ liệu từ CONFIG ---------- */
+  function fillConfig() {
+    G("tbLabel").textContent = CONFIG.tenNhom;
+    G("envCode").textContent = CONFIG.maHoSo;
+    G("maHS").textContent = CONFIG.maHoSo;
+    G("gioTxt").textContent = CONFIG.gioG.hienThi;
+    G("diaDiem").textContent = CONFIG.diaDiem;
+    G("mapBtn").href = CONFIG.linkBanDo;
+    G("dress").textContent = CONFIG.trangPhucVaMatKhau;
+    G("sig").textContent = CONFIG.nguoiKy;
+    G("recapTitle").textContent = CONFIG.recap.tieuDe;
+    G("recapCopy").textContent = CONFIG.recap.noiDung;
+    G("recapStats").replaceChildren();
+    CONFIG.recap.thongKe.slice(0, 3).forEach((item) => {
+      const stat = document.createElement("div");
+      stat.className = "recap-stat";
+      const value = document.createElement("strong");
+      value.textContent = item.giaTri;
+      const label = document.createElement("span");
+      label.textContent = item.nhan;
+      stat.appendChild(value);
+      stat.appendChild(label);
+      G("recapStats").appendChild(stat);
+    });
+  }
+
+  function placeholder(i) {
+    const art = [
+      '<rect width="300" height="300" fill="#23261F"/><path d="M40 260 L150 110 L260 260Z" fill="#0c0d0b"/><path d="M150 110 L150 260" stroke="#3c4134" stroke-width="4"/><circle cx="222" cy="78" r="22" fill="#d9d2bd" opacity=".75"/>',
+      '<rect width="300" height="300" fill="#2a2820"/><path d="M0 220 Q150 180 300 220 L300 300 L0 300Z" fill="#0b0b09"/><path d="M30 90 l0 130 M60 70 l0 150 M270 80 l0 140" stroke="#0b0b09" stroke-width="10"/><rect x="120" y="170" width="60" height="22" fill="#11120f"/>',
+      '<rect width="300" height="300" fill="#1f231d"/><path d="M0 240 Q120 160 300 230 L300 300 L0 300Z" fill="#0c0d0b"/><path d="M120 230 L120 60" stroke="#0a0a08" stroke-width="5"/><path d="M122 62 L200 78 L122 96Z" fill="#cfc6ae"/>'
+    ];
+    const frame = '<rect x="6" y="6" width="288" height="288" fill="none" stroke="#000" stroke-width="10" opacity=".6"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">' + art[i % art.length] + frame + '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function buildPolas() {
+    const wrap = G("polas");
+    const photos = CONFIG.recap.anh.length ? CONFIG.recap.anh : CONFIG.anhKyNiem;
+    photos.slice(0, 3).forEach((a, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "pol";
+      const img = document.createElement("img");
+      img.alt = a.chuThich || "";
+      img.decoding = "async";
+      img.src = a.file ? a.file : placeholder(i);
+      if (a.url) {
+        // Tải trước; chỉ đổi ảnh khi tải được, nếu không giữ ảnh minh họa
+        const real = new Image();
+        real.onload = () => { img.src = a.url; };
+        real.src = a.url;
+      }
+      const cap = document.createElement("figcaption");
+      cap.textContent = a.chuThich || "";
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      wrap.appendChild(fig);
+    });
+  }
+
+  function buildDust() {
+    const d = G("dust");
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("i");
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.top = (40 + Math.random() * 60) + "%";
+      s.style.animationDuration = (9 + Math.random() * 9) + "s";
+      s.style.animationDelay = (-Math.random() * 12) + "s";
+      d.appendChild(s);
+    }
+  }
+
+  /* ---------- HỒI 1 → 2: phá dấu sáp, mở phong bì ---------- */
+  G("seal").addEventListener("click", openSeal);
+
+  function openSeal() {
+    if (opened) return;
+    opened = true;
+    audioCtx();
+    const introUnlock = G("letterIntroVideo");
+    if (introUnlock) {
+      introUnlock.preload = "auto";
+      const unlocked = introUnlock.play();
+      if (unlocked && unlocked.then) unlocked.then(() => introUnlock.pause()).catch(() => {});
+    }
+    if (CONFIG.recap.nhac) {
+      const unlock = new Audio(CONFIG.recap.nhac);
+      unlock.preload = "auto";
+      const play = unlock.play();
+      if (play && play.then) play.then(() => unlock.pause()).catch(() => {});
+    }
+    G("hint").classList.add("gone");
+    sfx.rip();
+    shake(G("app"));
+    const seal = G("seal");
+    const env = G("envelope");
+    later(() => seal.classList.add("split"), 150);
+    later(() => { env.classList.add("open"); sfx.rustle(); }, 620);
+    later(() => env.classList.add("leave"), 1450);
+    later(showIntroThenLetter, 1750);
+  }
+
+  function showLetter() {
+    G("s-seal").classList.remove("is-on");
+    const s = G("s-letter");
+    s.classList.add("is-on", "enter");
+    if (bgm) bgm.volume = 0.14;
+    G("ctl").classList.add("show");
+    autoPlay(RUN);
+  }
+
+  function showIntroThenLetter() {
+    const intro = G("letterIntro");
+    const video = G("letterIntroVideo");
+    const fallbackImages = Array.from(G("letterIntroFallback").querySelectorAll("img"));
+    G("s-seal").classList.remove("is-on");
+    G("s-letter").classList.add("is-on");
+
+    try { video.currentTime = 0; } catch (e) {}
+    try { video.muted = true; } catch (e) {}
+    intro.classList.add("is-on");
+    fallbackImages.forEach((img, i) => img.classList.toggle("is-on", i === 0));
+
+    let fallbackIndex = 0;
+    introFallbackTimer = setInterval(() => {
+      fallbackIndex = (fallbackIndex + 1) % fallbackImages.length;
+      fallbackImages.forEach((img, i) => img.classList.toggle("is-on", i === fallbackIndex));
+    }, 9000);
+
+    video.play().catch(() => {});
+    if (soundOn && CONFIG.recap.nhac) {
+      introAudio = introAudio || new Audio(CONFIG.recap.nhac);
+      introAudio.loop = false;
+      introAudio.volume = 0.65;
+      try { introAudio.currentTime = 0; } catch (e) {}
+      introAudio.play().catch(() => {});
+    }
+
+    let introFinished = false;
+    const finish = () => {
+      if (introFinished) return;
+      introFinished = true;
+      if (introRaf) cancelAnimationFrame(introRaf);
+      introRaf = null;
+      if (introFallbackTimer) clearInterval(introFallbackTimer);
+      introFallbackTimer = null;
+      if (introAudio) {
+        introAudio.pause();
+        try { introAudio.currentTime = 0; } catch (e) {}
+      }
+      startBgmAt((CONFIG.recap.batDauGiay || 80) + (CONFIG.recap.thoiLuongGiay || 30));
+      if (introFallbackTimer) clearInterval(introFallbackTimer);
+      introFallbackTimer = null;
+      try { video.pause(); } catch (e) {}
+      intro.style.opacity = "0";
+      later(() => {
+        intro.classList.remove("is-on");
+        intro.style.opacity = "";
+        showLetter();
+      }, RM ? 0 : 650);
+    };
+
+    const frame = () => {
+      if (video.ended || video.currentTime >= 30) {
+        finish();
+        return;
+      }
+      introRaf = requestAnimationFrame(frame);
+    };
+    G("skipIntro").onclick = finish;
+    introRaf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- HỒI 3: tự chạy nội dung ---------- */
+  async function autoPlay(tok) {
+    const ok = (ms) => wait(ms, tok);
+    if (!(await ok(350))) return;
+
+    // 1. Mộc TUYỆT MẬT đập xuống
+    const st = G("stampTM");
+    st.classList.add("on", "slam");
+    sfx.stamp();
+    shake(G("paper"));
+    if (!(await ok(650))) return;
+
+    // 2. Tiêu đề + câu mở đầu gõ từng chữ
+    if (!(await typeInto(G("title"), CONFIG.tieuDeChienDich, tok, 30))) return;
+    if (!(await typeInto(G("unit"), CONFIG.tenNhom, tok, 40))) return;
+    if (!(await typeInto(G("intro"), CONFIG.cauMoDau, tok, 42))) return;
+
+    // 3. Bảng tọa độ từng dòng + đồng hồ đếm ngược
+    for (const id of ["rTime", "rPlace", "rDress"]) {
+      G(id).classList.add("show");
+      sfx.clack();
+      if (!(await ok(360))) return;
+    }
+    startCountdown();
+
+    // 4. Dải ảnh kỷ niệm
+    for (const p of Array.from(document.querySelectorAll(".pol"))) {
+      p.classList.add("show");
+      if (!(await ok(420))) return;
+    }
+
+    // Đoạn recap hành trình
+    G("recap").classList.add("show");
+    if (!(await ok(700))) return;
+
+    // Lời nhắn chốt
+    if (!(await typeInto(G("closing"), CONFIG.loiNhanChot, tok, 40))) return;
+
+    // 5. Chữ ký hiện dần
+    G("sig").classList.add("on", "wipe");
+    if (!(await ok(1300))) return;
+
+    // HỒI 4 — hiện nút chốt lệnh
+    G("actions").classList.add("show");
+    if (bgm) bgm.volume = 0.28;
+    G("ctl").classList.remove("show");
+    G("recapStage").classList.remove("is-on");
+    G("recapProgress").style.width = "0";
+    G("recapCaption").classList.remove("show");
+    G("recapTitleFrame").classList.remove("show");
+    placeNo(true);
+  }
+
+  function getRecapCuts() {
+    const c = CONFIG.recap.diemCatDau;
+    if (Array.isArray(c) && c.length) return c.slice().sort((a, b) => a - b);
+    const duration = CONFIG.recap.thoiLuongGiay || 30;
+    const bpm = Number(CONFIG.recap.bpm);
+    if (!bpm) return [0, 3, 6, 10, 14, 18, 22, 26, 28.5];
+    const beat = 60 / bpm;
+    const result = [0];
+    for (let t = beat; t < duration; t += beat * 2) result.push(t);
+    return result;
+  }
+
+  function startBgmAt(position) {
+    if (!CONFIG.nhacNen || !soundOn) return;
+    try {
+      if (!bgm) bgm = new Audio(CONFIG.nhacNen);
+      bgm.loop = true;
+      bgm.volume = 0.28;
+      if (Number.isFinite(position) && position > 0) {
+        try { bgm.currentTime = position; } catch (e) {}
+      }
+      bgm.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  function stopRecap() {
+    recapActive = false;
+    if (recapRaf) cancelAnimationFrame(recapRaf);
+    recapRaf = null;
+    if (recapAudio) {
+      recapAudio.pause();
+      try { recapAudio.currentTime = 0; } catch (e) {}
+    }
+  }
+
+  function playRecap(tok) {
+    return new Promise((resolve) => {
+      if (!CONFIG.recap.nhac) { resolve(true); return; }
+      const stage = G("recapStage");
+      const image = G("recapImage");
+      const caption = G("recapCaption");
+      const title = G("recapTitleFrame");
+      const progress = G("recapProgress");
+      const duration = CONFIG.recap.thoiLuongGiay || 30;
+      const cuts = getRecapCuts();
+      const transitions = RM
+        ? ["fade", "fade", "fade", "fade", "fade", "fade", "fade", "fade"]
+        : ["cut", "slide", "fade", "zoom", "cut", "slide", "fade", "zoom"];
+
+      recapAudio = new Audio(CONFIG.recap.nhac);
+      recapAudio.preload = "auto";
+      recapAudio.volume = 0.65;
+      recapActive = true;
+      recapIndex = -1;
+      stage.classList.add("is-on");
+      G("ctl").classList.add("show");
+      try { recapAudio.currentTime = 0; } catch (e) {}
+
+      const showCut = (index) => {
+        recapIndex = index;
+        const reelCount = CONFIG.recap.anh.length;
+        if (!reelCount) return;
+        const reelIndex = index === 0 ? 0 : Math.min(reelCount - 1, (index - 1) % reelCount);
+        const reel = CONFIG.recap.anh[reelIndex];
+        const transition = transitions[index % transitions.length];
+        image.className = "";
+        void image.offsetWidth;
+        image.onerror = () => {};
+        image.src = reel.file;
+        image.alt = reel.chuThich || "";
+        image.className = "is-visible " + transition;
+        caption.textContent = reel.chuThich || "";
+        caption.classList.add("show");
+        title.classList.toggle("show", index === 0);
+      };
+
+      showCut(0);
+      recapAudio.play().catch(() => {});
+
+      const frame = () => {
+        if (tok !== RUN) { stopRecap(); stage.classList.remove("is-on"); resolve(false); return; }
+        if (!recapActive) { resolve(true); return; }
+        let t = 0;
+        try { t = recapAudio.currentTime || 0; } catch (e) {}
+        progress.style.width = Math.min(100, (t / duration) * 100) + "%";
+        if (t >= 28.5) {
+          recapAudio.volume = Math.max(0, (30 - t) / 1.5 * 0.65);
+        } else if (recapAudio.volume !== 0.65) {
+          recapAudio.volume = 0.65;
+        }
+
+        let nextIndex = 0;
+        for (let i = 0; i < cuts.length; i++) {
+          if (t >= cuts[i]) nextIndex = i;
+        }
+        if (nextIndex !== recapIndex) showCut(nextIndex);
+
+        if (t >= duration || recapAudio.ended) {
+          recapActive = false;
+          recapAudio.pause();
+          stage.classList.remove("is-on");
+          G("ctl").classList.remove("show");
+          const continueAt = CONFIG.recap.batDauGiay + duration;
+          startBgmAt(continueAt);
+          resolve(true);
+          return;
+        }
+        recapRaf = requestAnimationFrame(frame);
+      };
+      recapRaf = requestAnimationFrame(frame);
+      recapAudio.onerror = () => {
+        recapActive = false;
+        stage.classList.remove("is-on");
+        G("ctl").classList.remove("show");
+        startBgmAt(0);
+        resolve(true);
+      };
+    });
+  }
+
+  G("btnPause").addEventListener("click", () => {
+    paused = !paused;
+    G("btnPause").textContent = paused ? "TIẾP TỤC" : "TẠM DỪNG";
+    if (recapActive && recapAudio) {
+      if (paused) recapAudio.pause();
+      else recapAudio.play().catch(() => {});
+    } else if (introAudio && G("letterIntro").classList.contains("is-on")) {
+      if (paused) {
+        introAudio.pause();
+        G("letterIntroVideo").pause();
+      } else {
+        introAudio.play().catch(() => {});
+        G("letterIntroVideo").play().catch(() => {});
+      }
+    } else if (bgm) {
+      if (paused) bgm.pause();
+      else bgm.play().catch(() => {});
+    }
+  });
+  G("btnSkip").addEventListener("click", () => {
+    skipNow = true;
+    paused = false;
+    G("btnPause").textContent = "TẠM DỪNG";
+    if (recapActive && recapAudio) {
+      const end = CONFIG.recap.thoiLuongGiay || 30;
+      try { recapAudio.currentTime = end; } catch (e) {}
+    } else if (introAudio && G("letterIntro").classList.contains("is-on")) {
+      try {
+        introAudio.currentTime = CONFIG.recap.thoiLuongGiay || 30;
+        G("letterIntroVideo").currentTime = CONFIG.recap.thoiLuongGiay || 30;
+      } catch (e) {}
+    }
+  });
+
+  /* ---------- Đồng hồ đếm ngược Giờ G ---------- */
+  function startCountdown() {
+    const el = G("cd");
+    const target = Date.parse(CONFIG.gioG.iso);
+    if (isNaN(target)) { el.textContent = "Kiểm tra lại CONFIG.gioG.iso"; return; }
+    const tick = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        el.textContent = "ĐÃ ĐẾN GIỜ G";
+        if (cdId) { clearInterval(cdId); cdId = null; }
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      el.textContent = "Còn " + d + " ngày " + pad(h) + ":" + pad(m) + ":" + pad(sec);
+    };
+    if (cdId) clearInterval(cdId);
+    tick();
+    cdId = setInterval(tick, 1000);
+  }
+
+  /* ---------- HỒI 4: nút chốt lệnh ---------- */
+  const btnNo = G("btnNo");
+  let ignoreNextClick = false;
+
+  // Đặt nút Xin hoãn phép: giữa vùng (lần đầu) hoặc ngẫu nhiên trong vùng an toàn
+  function placeNo(center, pointerX, pointerY) {
+    const zone = G("zone");
+    const zw = zone.clientWidth, zh = zone.clientHeight;
+    const bw = btnNo.offsetWidth, bh = btnNo.offsetHeight;
+    if (center) {
+      btnNo.style.left = Math.max(0, (zw - bw) / 2) + "px";
+      btnNo.style.top = Math.max(0, (zh - bh) / 2) + "px";
+      return;
+    }
+
+    const zoneRect = zone.getBoundingClientRect();
+    const current = btnNo.getBoundingClientRect();
+    const px = Number.isFinite(pointerX) ? pointerX - zoneRect.left : current.left - zoneRect.left + bw / 2;
+    const py = Number.isFinite(pointerY) ? pointerY - zoneRect.top : current.top - zoneRect.top + bh / 2;
+    let best = { x: 0, y: 0, distance: -1 };
+    const maxX = Math.max(0, zw - bw);
+    const maxY = Math.max(0, zh - bh);
+
+    // Thử nhiều vị trí rồi chọn chỗ xa điểm chạm và xa vị trí hiện tại nhất.
+    for (let i = 0; i <= 24; i++) {
+      const x = i === 0 ? 0 : i === 1 ? maxX : Math.random() * maxX;
+      const y = i === 2 ? 0 : i === 3 ? maxY : Math.random() * maxY;
+      const cx = x + bw / 2;
+      const cy = y + bh / 2;
+      const oldCx = current.left - zoneRect.left + bw / 2;
+      const oldCy = current.top - zoneRect.top + bh / 2;
+      const distanceFromPointer = Math.hypot(cx - px, cy - py);
+      const distanceFromOld = Math.hypot(cx - oldCx, cy - oldCy);
+      const score = distanceFromPointer + distanceFromOld * 0.35;
+      if (score > best.distance) best = { x, y, distance: score };
+    }
+
+    const x = best.x;
+    const y = best.y;
+    btnNo.style.left = Math.max(0, x) + "px";
+    btnNo.style.top = Math.max(0, y) + "px";
+  }
+
+  // 3 lần đầu: nút trượt né và đổi lời thoại. Lần thứ 4: bấm thật.
+  btnNo.addEventListener("pointerdown", (e) => {
+    if (dodges >= 3) return;
+    e.preventDefault();
+    e.stopPropagation();
+    ignoreNextClick = true;
+    G("hoanMsg").textContent = LINES[dodges];
+    dodges++;
+    placeNo(false, e.clientX, e.clientY);
+  });
+  btnNo.addEventListener("click", () => {
+    if (ignoreNextClick) {
+      ignoreNextClick = false;
+      return;
+    }
+    if (dodges < 3) return;
+    G("modal").hidden = false;
+    G("btnBack").focus();
+  });
+
+  G("btnBack").addEventListener("click", () => {
+    G("modal").hidden = true;
+    acceptFlow();
+  });
+
+  G("btnYes").addEventListener("click", acceptFlow);
+
+  function acceptFlow() {
+    const acc = G("accepted");
+    if (acc.classList.contains("on")) return;
+    acc.classList.add("on", "slam");
+    G("btnYes").disabled = true;
+    G("hoanMsg").textContent = "Đã ghi nhận. Hết đường lùi rồi!";
+    sfx.thud();
+    shake(G("paper"));
+    burstSparks();
+    later(() => { G("messengerJoin").hidden = false; }, 650);
+  }
+
+  function burstSparks() {
+    const host = G("sparks");
+    host.textContent = "";
+    const colors = ["#B8964C", "#D9B36A", "#EDE2C4", "#8E2219"];
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement("span");
+      s.className = "spark";
+      const a = Math.random() * Math.PI * 2;
+      const r = 50 + Math.random() * 110;
+      s.style.setProperty("--dx", (Math.cos(a) * r).toFixed(1) + "px");
+      s.style.setProperty("--dy", (Math.sin(a) * r).toFixed(1) + "px");
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * 0.1).toFixed(2) + "s";
+      host.appendChild(s);
+    }
+    later(() => { host.textContent = ""; }, 1400);
+  }
+
+  /* ---------- Tin nhắn báo danh ---------- */
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      try {
+        const ta = G("msgOut");
+        ta.removeAttribute("readonly");
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        ta.setAttribute("readonly", "");
+        return document.execCommand("copy");
+      } catch (err) {
+        return false;
+      }
+    }
+  }
+
+  G("btnCopy").addEventListener("click", async () => {
+    const ok = await copyText(G("msgOut").value);
+    G("copyMsg").textContent = ok
+      ? "Đã sao chép. Dán vào nhóm đi!"
+      : "Không tự sao chép được. Bôi đen đoạn trên rồi copy tay.";
+  });
+
+  /* ---------- XEM LẠI TỪ ĐẦU: dọn sạch mọi nhịp cũ ---------- */
+  G("btnReplay").addEventListener("click", reset);
+
+  function reset() {
+    RUN++;
+    clearAll();
+    stopRecap();
+    if (introRaf) cancelAnimationFrame(introRaf);
+    introRaf = null;
+    G("letterIntro").classList.remove("is-on");
+    G("letterIntro").style.opacity = "";
+    G("skipIntro").onclick = null;
+    if (introAudio) {
+      introAudio.pause();
+      try { introAudio.currentTime = 0; } catch (e) {}
+    }
+    try {
+      G("letterIntroVideo").pause();
+      G("letterIntroVideo").currentTime = 0;
+    } catch (e) {}
+    if (bgm) { bgm.pause(); try { bgm.currentTime = 0; } catch (e) {} }
+    skipNow = RM;
+    paused = false;
+    opened = false;
+    dodges = 0;
+    ignoreNextClick = false;
+
+    G("ctl").classList.remove("show");
+    G("btnPause").textContent = "TẠM DỪNG";
+    G("modal").hidden = true;
+
+    // Phong bì
+    G("envelope").classList.remove("open", "leave");
+    G("seal").classList.remove("split");
+    G("hint").classList.remove("gone");
+    G("s-letter").classList.remove("is-on", "enter");
+    G("s-seal").classList.add("is-on");
+
+    // Tờ lệnh
+    ["title", "unit", "intro", "closing"].forEach((id) => {
+      G(id).textContent = "";
+      G(id).classList.remove("caret");
+    });
+    ["rTime", "rPlace", "rDress"].forEach((id) => G(id).classList.remove("show"));
+    G("cd").textContent = "";
+    document.querySelectorAll(".pol").forEach((p) => p.classList.remove("show"));
+    G("recap").classList.remove("show");
+    G("stampTM").classList.remove("on", "slam");
+    G("sig").classList.remove("on", "wipe");
+    G("actions").classList.remove("show");
+    G("accepted").classList.remove("on", "slam");
+    G("sparks").textContent = "";
+    G("hoanMsg").textContent = "";
+    G("btnYes").disabled = false;
+    G("outBox").hidden = true;
+    G("messengerJoin").hidden = true;
+    G("copyMsg").textContent = "";
+    G("paper").scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Khởi tạo ---------- */
+  fillConfig();
+  buildPolas();
+  buildDust();
+})();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
